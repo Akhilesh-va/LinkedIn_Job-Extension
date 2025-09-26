@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate Extension Icons</title>
+</head>
+<body>
+    <h1>LinkedIn Job Search Extension - Icon Generator</h1>
+    <p>Click the button below to generate and download the extension icons:</p>
+    
+    <canvas id="canvas" style="display: none;"></canvas>
+    <button onclick="generateIcons()">Generate Icons</button>
+    
+    <div id="downloads"></div>
+
+    <script>
+        function generateIcons() {
+            const sizes = [16, 32, 48, 128];
+            const downloadsDiv = document.getElementById('downloads');
+            downloadsDiv.innerHTML = '<h3>Generated Icons:</h3>';
+            
+            sizes.forEach(size => {
+                const canvas = document.getElementById('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                
+                // Create LinkedIn-style icon
+                // Background
+                ctx.fillStyle = '#0077B5';
+                ctx.fillRect(0, 0, size, size);
+                
+                // Add rounded corners effect
+                ctx.globalCompositeOperation = 'destination-in';
+                ctx.beginPath();
+                ctx.roundRect(0, 0, size, size, size * 0.15);
+                ctx.fill();
+                ctx.globalCompositeOperation = 'source-over';
+                
+                // Add search icon (magnifying glass)
+                const centerX = size / 2;
+                const centerY = size / 2;
+                const radius = size * 0.25;
+                const handleLength = size * 0.15;
+                
+                // Magnifying glass circle
+                ctx.strokeStyle = 'white';
+                ctx.lineWidth = size * 0.08;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.arc(centerX - size * 0.08, centerY - size * 0.08, radius, 0, 2 * Math.PI);
+                ctx.stroke();
+                
+                // Handle
+                ctx.beginPath();
+                const handleStartX = centerX - size * 0.08 + radius * 0.7;
+                const handleStartY = centerY - size * 0.08 + radius * 0.7;
+                ctx.moveTo(handleStartX, handleStartY);
+                ctx.lineTo(handleStartX + handleLength, handleStartY + handleLength);
+                ctx.stroke();
+                
+                // Convert canvas to blob and create download link
+                canvas.toBlob(function(blob) {
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = `icon${size}.png`;
+                    link.textContent = `Download icon${size}.png`;
+                    link.style.display = 'block';
+                    link.style.marginBottom = '10px';
+                    
+                    downloadsDiv.appendChild(link);
+                    
+                    // Auto-download
+                    link.click();
+                }, 'image/png');
+            });
+        }
+    </script>
+</body>
+</html>

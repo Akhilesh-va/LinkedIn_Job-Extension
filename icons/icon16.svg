@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <rect width="16" height="16" fill="#0077B5" rx="2"/>
+  <g fill="none" stroke="white" stroke-width="1" stroke-linecap="round">
+    <circle cx="6" cy="6" r="2"/>
+    <path d="m10 10 L12 12"/>
+  </g>
+  <text x="8" y="14" font-family="Arial, sans-serif" font-size="2" fill="white" text-anchor="middle" font-weight="bold">JS</text>
+</svg>
